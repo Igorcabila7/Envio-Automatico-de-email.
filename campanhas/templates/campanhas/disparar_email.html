@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Disparo Manual</title>
+    <style>
+        .success { color: green; border: 1px solid green; padding: 10px; margin-bottom: 15px; }
+        .error { color: red; border: 1px solid red; padding: 10px; margin-bottom: 15px; } 
+        .form-container { border: 1px solid #ccc; padding: 20px; border-radius: 5px; max-width: 600px; margin-top: 20px; }
+        label, input, select, textarea, button { display: block; margin-bottom: 10px; width: 100%; box-sizing: border-box; padding: 8px; border: 1px solid #ddd; border-radius: 4px; }
+        textarea { height: 120px; resize: vertical; }
+        button { padding: 10px 20px; background-color: #007bff; color: white; border: none; cursor: pointer; border-radius: 5px; margin-top: 15px; }
+        button:hover { background-color: #0056b3; }
+        /* Adiciona estilo para erros de campo */
+        .errorlist { color: red; list-style: none; padding: 0; margin-bottom: 10px; font-size: 0.9em; }
+    </style>
+</head>
+<body>
+
+    <h1>Interface de Disparo Manual de E-mail (Dinâmico)</h1>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="{{ message.tags }}">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+
+    <div class="form-container">
+        <form method="post">
+            {% csrf_token %}
+            
+            {{ form.as_p }} <button type="submit">Disparar Tarefa Celery</button>
+        </form>
+    </div>
+
+    <p style="margin-top: 30px;">
+        <a href="http://localhost:5555" target="_blank">Abrir Flower Monitor (Tarefas)</a>
+    </p>
+
+</body>
+</html>

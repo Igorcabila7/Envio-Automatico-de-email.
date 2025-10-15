@@ -1,0 +1,13 @@
+# Arquivos de Banco de Dados
+db.sqlite3
+
+# Diretórios de Ambiente Virtual
+venv/
+env/
+email/  # Se 'email' for o nome da sua pasta venv
+
+# Arquivos Python
+*.pyc
+
+# Arquivos de Sistema
+.DS_Store
